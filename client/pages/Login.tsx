@@ -205,7 +205,7 @@ export default function Login() {
 
           if (userId) {
             console.log("🔀 Redirecting with userId:", userId);
-            await redirectUserAfterLogin(navigate, location, userId);
+            await redirectUserAfterLogin(navigate, location, userId, activeTab as any);
           } else {
             console.error("❌ No userId found after login");
 
@@ -213,7 +213,7 @@ export default function Login() {
             const currentUser = authService.getCurrentUser();
             if (currentUser?.uid) {
               console.log("✅ Found userId from authService:", currentUser.uid);
-              await redirectUserAfterLogin(navigate, location, currentUser.uid);
+              await redirectUserAfterLogin(navigate, location, currentUser.uid, activeTab as any);
             } else {
               console.log(
                 "⚠️ No current user, redirecting to default dashboard",
